@@ -1,0 +1,25 @@
+# Release: tag v* → GitHub Release with claude0.cmd as the asset (CRLF kept by .gitattributes).
+
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: check line endings
+        run: file claude0.cmd | grep -q CRLF
+
+      - name: release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: claude0.cmd
+          generate_release_notes: true
